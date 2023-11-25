@@ -4,4 +4,4 @@ Welcome to the Thinking-Chair wiki!
 <i>This is italic</i>
 <br>
 <p>New line</p>
-<a href></a>
+[[Second Page]]
