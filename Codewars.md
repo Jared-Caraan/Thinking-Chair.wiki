@@ -1,1 +1,2 @@
-placeholder text
+# Introduction
+The problems will be categorized into _kyus_. _Kyus_ represents the difficulty of a problem, at least that's what they call it in Codewars. Most problems here are written in Python. I will also include any alternative solutions which I get in the discussion section after I completely finished the problem. This will open up our perspectives to tackle different problems and appreciate the beauty of other minds. 
