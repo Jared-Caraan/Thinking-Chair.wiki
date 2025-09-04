@@ -3,5 +3,5 @@ This wiki is intended to document every programming exercise I've answered - fro
 
 # List of Programming Websites
 1. [[Codewars]]
-1. [[Leetcode]]
-1. [[Hackerrank]]
+2. [[Hackerrank]]
+3. [[Leetcode]]
