@@ -5,5 +5,4 @@ This wiki is intended to document every programming exercise I've answered - fro
 1. [[Codewars]]
 1. [[NeetCode]]
 1. [[Leetcode]]
-1. [[Stackleague]]
 1. [[Hackerrank]]
