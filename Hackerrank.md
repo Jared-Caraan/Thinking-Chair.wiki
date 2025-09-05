@@ -63,7 +63,7 @@ def superReducedString(s):
 \
 **Description:** \
 A weighted string is a string of lowercase English letters where each letter has a weight. Character weights are 1 to 26 from a to z as shown below:
-<img width="600" height="410" alt="image" src="https://github.com/user-attachments/assets/023208e9-7671-4ac2-9cea-b36ca6996028" /> 
+<img width="434" height="257" alt="image" src="https://github.com/user-attachments/assets/023208e9-7671-4ac2-9cea-b36ca6996028" /> 
 
 The weight of a string is the sum of the weights of its characters. For example:
 
