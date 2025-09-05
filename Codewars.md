@@ -42,7 +42,6 @@ Should return a matrix like this:
 ```python
 from collections import deque
 
-
 def match_table(teams):
     if teams == 2:
         return [[1,2]]
@@ -64,6 +63,167 @@ def match_table(teams):
         team_list.rotate(1)
        
     return matches
+```
+### Snail
+**Tags:** `Arrays`, `Algorithms` \
+**Link:**
+[Snail Problem](https://www.codewars.com/kata/521c2db8ddc89b9b7a0000c1) \
+\
+**Description:** \
+Given an `n x n` array, return the array elements arranged from outermost elements to the middle element, traveling clockwise.
+
+**Example:**
+```
+array = [[1,2,3],
+         [4,5,6],
+         [7,8,9]]
+snail(array) #=> [1,2,3,6,9,8,7,4,5]
+
+array = [[1,2,3],
+         [8,9,4],
+         [7,6,5]]
+snail(array) #=> [1,2,3,4,5,6,7,8,9]
+```
+<img width="1173" height="566" alt="image" src="https://github.com/user-attachments/assets/95ffcf1e-c8f8-4ab1-ad1e-8b94bd3f2bfe" />
+
+**Personal Intuition**
+1. Separated the four directions into four `if-conditions`.
+2. Used the pattern of the indexes to write the conditions.
+
+```python
+def solution(snail_map):
+   
+    visited = []
+    start = 0
+    iter = 0
+    base = 0
+    counter = len(snail_map)
+    direction = "right"
+   
+    if len(snail_map[0]) == 0:
+        return visited
+ 
+    while(len(visited) != len(snail_map)**2):
+       
+        ## Right
+        if direction == "right":
+            for i in range(start + iter, start + counter + iter):
+                visited.append(snail_map[base][i])
+               
+                if (i + 1) == (start + counter + iter):
+                    base = i
+                   
+            direction = "down"
+            start += 1
+            counter -= 1
+       
+        ## Down
+        if direction == "down":
+            for i in range(start + iter, start + counter + iter):
+                visited.append(snail_map[i][base])
+               
+                if (i + 1) == (start + counter + iter):
+                    base = i
+                   
+            direction = "left"
+            start = (len(snail_map) - 2) - iter
+       
+        ## Left
+        if direction == "left":
+            for i in range(start, start - counter, -1):
+                visited.append(snail_map[base][i])
+               
+                if (i - 1) == (start - counter):
+                    base = i
+               
+            direction = "up"
+            counter -= 1
+           
+        ## Up
+        if direction == "up":
+            for i in range(start, (start - counter), -1):
+                visited.append(snail_map[i][base])
+               
+                if (i - 1) == (start - counter):
+                    base = i
+                   
+            direction = "right"
+            start = 0
+            iter += 1
+       
+    return visited
+```
+### Sum of Intervals
+**Tags:** `Performance`, `Algorithms` \
+**Link:**
+[Sum of Intervals Problem](https://www.codewars.com/kata/52b7ed099cdc285c300001cd) \
+\
+**Description:** \
+Write a function called `sumIntervals`/`sum_intervals` that accepts an array of intervals, and returns the sum of all the interval lengths. Overlapping intervals should only be counted once.
+
+Intervals are represented by a pair of integers in the form of an array. The first value of the interval will always be less than the second value. Interval example: [1, 5] is an interval from 1 to 5. The length of this interval is 4.
+
+Overlapping Intervals
+List containing overlapping intervals:
+
+[
+   [1, 4],
+   [7, 10],
+   [3, 5]
+]
+
+The sum of the lengths of these intervals is 7. Since [1, 4] and [3, 5] overlap, we can treat the interval as [1, 5], which has a length of 4.
+
+**Example:**
+```
+sumIntervals( [
+   [1, 2],
+   [6, 10],
+   [11, 15]
+] ) => 9
+
+sumIntervals( [
+   [1, 4],
+   [7, 10],
+   [3, 5]
+] ) => 7
+
+sumIntervals( [
+   [0, 20],
+   [-100000000, 10],
+   [30, 40]
+] ) => 100000030
+
+sumIntervals( [
+   [1, 5],
+   [10, 20],
+   [1, 6],
+   [16, 19],
+   [5, 11]
+] ) => 19
+```
+**Personal Intuition**
+1. It's easier to sort the intervals first.
+2. Looked at it from two ways - it’s either a new interval or an overlapping interval.
+
+```python
+def sum_of_intervals(intervals):
+    intervals.sort()
+
+    counter = intervals[0][1] - intervals[0][0]
+    max = intervals[0][1]
+    min = intervals[0][0]
+
+    for i in range(1,len(intervals)):
+        # new range or single point
+        if intervals[i][0] >= max and intervals[i][0] != intervals[i][1]:
+            counter += intervals[i][1] - intervals[i][0]
+            min,max = intervals[i][0], intervals[i][1]
+        elif (intervals[i][0] >= min and intervals[i][0] < max) and intervals[i][1] > max:
+            counter += intervals[i][1] - max
+            max = intervals[i][1]
+
+    return counter
 ```
 # 5 Kyu
 # 6 Kyu
@@ -234,5 +394,70 @@ def zozo(pattern, length):
            
     return holder
 ```
+### Digital Root
+**Tags:** `Mathematics`, `Algorithms` \
+**Link:**
+[Digital Root Problem](https://www.codewars.com/kata/541c8630095125aba6000c00) \
+\
+**Description:** \
+Digital root is the recursive sum of all the digits in a number.
+
+Given n, take the sum of the digits of n. If that value has more than one digit, continue reducing in this way until a single-digit number is produced. The input will be a non-negative integer.
+
+**Example:**
+```
+16  -->  1 + 6 = 7
+132189  -->  1 + 3 + 2 + 1 + 8 + 9 = 24  -->  2 + 4 = 6
+942  -->  9 + 4 + 2 = 15  -->  1 + 5 = 6
+493193  -->  4 + 9 + 3 + 1 + 9 + 3 = 29  -->  2 + 9 = 11  -->  1 + 1 = 2
+```
+**Personal Intuition**
+1. Use recursion to add the digits until a single digit remains.
+
+```python
+def digital_root(n):
+    total = 0
+   
+    for i in str(n):
+        total += int(i)
+       
+    if len(str(total)) <= 1:
+        return total
+    else:
+        return digital_root(total)
+```
+**Alternative Solution**
+1. Using recursion but the `map` function.
+
+```python
+def digital_root(n):
+    return n if n < 10 else digital_root(sum(map(int,str(n))))
+```
 # 7 Kyu
+### Find the divisors!
+**Tags:** `Mathematics`, `Algorithms` \
+**Link:**
+[Find the divisors! Problem](https://www.codewars.com/kata/544aed4c4a30184e960010f4) \
+\
+**Description:** \
+Create a function named `divisors`/`Divisors` that takes an integer n > 1 and returns an array with all of the integer's divisors(except for 1 and the number itself), from smallest to largest. If the number is prime return the string '(integer) is prime' (`null` in C#, empty table in COBOL) (use Either String a in Haskell and `Result<Vec<u32>, String>` in Rust).
+
+**Example:**
+```
+divisors(12); #should return [2,3,4,6]
+divisors(25); #should return [5]
+divisors(13); #should return "13 is prime"
+```
+**Personal Intuition**
+1. Use `brute-force` approach to check the divisibility of each number.
+
+```python
+def divisors(integer):
+    arr = [x for x in range(2,integer) if integer % x == 0 ]
+   
+    if(len(arr) == 0 ):
+        return "{} is prime".format(str(integer))
+       
+    return arr
+```
 # 8 Kyu
