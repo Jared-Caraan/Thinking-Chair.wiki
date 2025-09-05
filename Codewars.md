@@ -225,7 +225,6 @@ def sum_of_intervals(intervals):
 
     return counter
 ```
-# 5 Kyu
 # 6 Kyu
 ### Counting Duplicates
 **Tags:** `Strings`, `Fundamentals` \
@@ -460,4 +459,3 @@ def divisors(integer):
        
     return arr
 ```
-# 8 Kyu
