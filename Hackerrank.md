@@ -5,3 +5,5 @@ The coding problems will be categorized into three difficulties - Easy, Medium, 
 
 Main Page: https://www.hackerrank.com/dashboard \
 Personal Profile: https://www.hackerrank.com/profile/Jargolastik
+
+# Easy
