@@ -388,3 +388,54 @@ def isValidSudoku(self, board: List[List[str]]) -> bool:
 
         return True
 ```
+### Top K Frequent Elements
+**Tags:** `Array`, `Hash Table`, `Divide and Conquer`, `Sorting`, `Heap`, Bucket Sort, Counting, Quickselect \
+**Link:**
+[Top K Frequent Elements Problem](https://leetcode.com/problems/top-k-frequent-elements/description/) \
+\
+**Description:** \
+Given an integer array `nums` and an integer `k`, return the `k` most frequent elements. You may return the answer in any order.
+
+**Example:**
+```
+Input: nums = [1,1,1,2,2,3], k = 2
+Output: [1,2]
+
+Input: nums = [1], k = 1
+Output: [1]
+```
+**Personal Intuition**
+1. Using a dictionary to store key-value pairs of each unique element and its occurrence count.
+2. Sort the dictionary in descending order by occurrence count, then return only the keys.
+```python
+def topKFrequent(nums, k: int):
+        countNums = {}
+
+        for i in range(len(nums)):
+            countNums[nums[i]] = 1 + countNums.get(nums[i], 0)
+       
+        countNums = dict(sorted(countNums.items(), key=lambda item: item[1], reverse=True))
+       
+        return list(countNums.keys())[:k]
+```
+**Alternative Solution**
+1. Uses a dictionary to store key-value pairs of each unique element and its occurrence count.
+2. Uses a list of lists to group keys by their count.
+3. Iterate through the list of lists until the right number of keys is found.
+```python
+def topKFrequent(nums, k: int):
+  count = {}
+        freq = [[] for i in range(len(nums) + 1)]
+
+        for n in nums:
+            count[n] = 1 + count.get(n, 0)
+        for n, c in count.items():
+            freq[c].append(n)
+
+        res = []
+        for i in range(len(freq) - 1, 0, -1):
+            for n in freq[i]:
+                res.append(n)
+                if len(res) == k:
+                    return res
+```
