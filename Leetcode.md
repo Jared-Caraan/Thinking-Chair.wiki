@@ -7,54 +7,37 @@ Main Page: https://leetcode.com/problemset/ \
 Personal Profile: https://leetcode.com/jargolastik/
 
 # Easy
-### Super Reduced String
-**Tags:** `Strings`, `Algorithms` \
+### Contains Duplicates
+**Tags:** `Array`, `Hash Table`, `Sorting` \
 **Link:**
-[Super Reduced String Problem](https://www.hackerrank.com/challenges/reduced-string/problem) \
+[Contains Duplicates Problem](https://leetcode.com/problems/contains-duplicate/description/) \
 \
 **Description:** \
-Reduce a string of lowercase characters in range ascii[‘a’..’z’]by doing a series of operations. In each operation, select a pair of adjacent letters that match, and delete them.
-
-Delete as many characters as possible using this method and return the resulting string. If the final string is empty, return 'Empty String'.
+Given an integer array `nums`, return `true` if any value appears at least twice in the array, and return `false` if every element is distinct.
 
 **Example:**
 ```
-Input: aaabccddd
-Output: abd
-Explanation: aaabccddd → abccddd → abddd → abd
+Input: nums = [1,2,3,1]
+Output: true
 
-Input: aa
-Output: Empty String
+Input: nums = [1,2,3,4]
+Output: false
 
-Input: baab
-Output: Empty String
-Explanation: baab → bb → Empty String
+Input: nums = [1,1,1,3,3,4,3,2,4,2]
+Output: true
 ```
 **Personal Intuition**
-1. Use a recursive approach until base case is reached.
+1. Sorting the items first.
 2. The base case for this is when no consecutive letters are formed or if there are no letters left.
 3. To reduce the letters, a `for-loop` is used to look for adjacent and consecutive letters.
 
 ```python
-def superReducedString(s):
-   
-    flag = False
-   
-    s = list(s)
-    for i in range(0, len(s)-1):
-        if s[i] == s[i+1]:
-            s[i] = ''
-            s[i+1] = ''
-            flag = True
-           
-    s = ''.join(s)
-   
-    if len(s) == 0:
-        return 'Empty String'
-    elif flag == False:
-        return s
-    else:
-        return superReducedString(s)
+def containsDuplicate(nums) -> bool:
+        nums.sort()
+        for i in range(len(nums)):
+            if i > 0 and nums[i] == nums[i-1]:
+                return True
+        return False
 ```
 ### Weighted Uniform Strings
 **Tags:** `Strings`, `Algorithms` \
