@@ -439,3 +439,97 @@ def topKFrequent(nums, k: int):
                 if len(res) == k:
                     return res
 ```
+### Product of Array Except Self
+**Tags:** `Array`, `Prefix Sum` \
+**Link:**
+[Product of Array Except Self Problem](https://leetcode.com/problems/product-of-array-except-self/description/) \
+\
+**Description:** \
+Given an integer array `nums`, return an array answer such that `answer[i]` is equal to the product of all the elements of nums except `nums[i]`.
+
+The product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.
+
+You must write an algorithm that runs in `O(n)` time and without using the division operation.
+
+**Example:**
+```
+Input: nums = [1,2,3,4]
+Output: [24,12,8,6]
+
+Input: nums = [-1,1,0,-3,3]
+Output: [0,0,9,0,0]
+```
+**Personal Intuition**
+1. Get the prefix product and postfix product in two different arrays, then multiply the two arrays together.
+```python
+def productExceptSelf(nums):
+
+    left_products = [1] * len(nums)
+    right_products = [1] * len(nums)
+
+    for i in range(1, len(nums)):
+        left_products[i] = left_products[i - 1] * nums[i - 1]
+
+    for i in range(len(nums) - 2, -1, -1):
+        right_products[i] = right_products[i + 1] * nums[i + 1]
+
+    product_of_array_excluding_self = [
+        left_products[i] * right_products[i] for i in range(len(nums))
+    ]
+
+    return product_of_array_excluding_self
+```
+### Longest Consecutive Sequence
+**Tags:** `Array`, `Hash Table`, `Union Find` \
+**Link:**
+[Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) \
+\
+**Description:** \
+Given an unsorted array of integers `nums`, return the length of the longest consecutive elements sequence.
+
+You must write an algorithm that runs in `O(n)` time.
+
+**Example:**
+```
+Input: nums = [100,4,200,1,3,2]
+Output: 4
+Explanation: The longest consecutive elements sequence is [1, 2, 3, 4]. Therefore its length is 4.
+
+Input: nums = [0,3,7,2,5,8,4,6,0,1]
+Output: 9
+```
+**Personal Intuition**
+1. The array will be on sorted set form (to remove duplicates).
+2. If there’s an adjacent element, it will increment the counter and update the max counter value.
+```python
+def longestConsecutive(nums):
+    max = 0
+    counter = 0
+    nums = sorted(list(set(nums)))
+
+    for i in range(len(nums)-1):
+        if nums[i+1] - nums[i] == 1:
+            counter += 1
+            if max < counter:
+                max = counter
+        else:
+            counter = 0
+
+    return max + 1
+```
+**Alternative Solution**
+1. Using a lookahead within the for loop to check if succeeding numbers are existing in the list.
+2. Records the longest number streak within the loop.
+```python
+def longestConsecutive(nums: List[int]) -> int:
+        numSet = set(nums)
+        longest = 0
+
+        for n in nums:
+            if (n - 1) not in numSet:
+                length = 1
+                while (n + length) in numSet:
+                    length += 1
+                longest = max(length, longest)
+        return longest
+```
