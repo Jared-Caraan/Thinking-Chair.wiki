@@ -39,73 +39,352 @@ def containsDuplicate(nums) -> bool:
                 return True
         return False
 ```
-### Weighted Uniform Strings
-**Tags:** `Strings`, `Algorithms` \
+**Alternative Solution**
+1. Use a set data structure and iteratively add each element there.
+2. Check if the element is already existing.
+
+```python
+def containsDuplicate(nums) -> bool:
+        hashset = set()
+        for n in nums:
+            if n in hashset:
+                return True
+            hashset.add(n)
+        return False
+```
+### Two Sum
+**Tags:** `Array`, `Hash Table` \
 **Link:**
-[Weighted Uniform Strings Problem](https://www.hackerrank.com/challenges/weighted-uniform-string/problem) \
+[Two Sum Problem](https://leetcode.com/problems/two-sum/description/) \
 \
 **Description:** \
-A weighted string is a string of lowercase English letters where each letter has a weight. Character weights are 1 to 26 from a to z as shown below:
+Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to target.
 
-<img width="434" height="257" alt="image" src="https://github.com/user-attachments/assets/023208e9-7671-4ac2-9cea-b36ca6996028" /> 
+You may assume that each input would have exactly one solution, and you may not use the same element twice.
 
-The weight of a string is the sum of the weights of its characters. For example:
-
-<img width="434" height="257" alt="image" src="https://github.com/user-attachments/assets/3d813c33-5675-4dfc-8a8c-b3e6434bf624" />
-
-A uniform string consists of a single character repeated zero or more times. For example, `ccc` and `a` are uniform strings, but `bcb` and `cd` are not.
-
-Given a string, `s`, let `U` be the set of weights for all possible uniform contiguous substrings of string `s`. There will be `n` queries to answer where each query consists of a single integer. Create a return array where for each query, the value is `Yes` if `query[i]` is an element of `U`. Otherwise, append `No`.
+You can return the answer in any order.
 
 **Example:**
 ```
-Input:
-abccddde
-6
-1
-3
-12
-5
-9
-10
+Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
 
-Output:
-Yes
-Yes
-Yes
-Yes
-No
-No
+Input: nums = [3,3], target = 6
+Output: [0,1]
+
+Input: nums = [3,2,4], target = 6
+Output: [1,2]
 ```
-Explanation:
-The weights of every possible uniform substring in the string abccddde are shown below:
-
-<img width="548" height="326" alt="image" src="https://github.com/user-attachments/assets/5580537b-a305-4a22-9e03-76f1f76775e9" />
-
-We print Yes on the first four lines because the first four queries match weights of uniform substrings of s. We print No for the last two queries because there are no uniform substrings in s that have those weights.
-
-Note that while de is a substring of s that would have a weight of 9, it is not a uniform substring.
-
-Note that we are only dealing with contiguous substrings. So ccc is not a substring of the string ccxxc.
-
 **Personal Intuition**
-1. Use a `for-loop` to iterate through the string and check for uniform strings.
-2. Use `ord()` function to retrieve the weights and use a counter for multiplier.
+1. Ignore elements larger than the target.
+2. Use the `index()` function to verify that the solution is in two separate indices.
 
 ```python
-def weightedUniformStrings(s, queries):
-    holder = []
-    counter = 1
+def twoSum(nums: List[int], target: int) -> List[int]:
+        ans = []
+       
+        for i in range(len(nums)-1, -1, -1):
+            if target > 0 and target < nums[i]:
+                 continue
+            diff = target - nums[i]
+            if diff in nums:
+                if i != nums.index(diff):
+                    ans.append(i)
+                    ans.append(nums.index(diff))
+                    return ans
+```
+**Alternative Solution**
+1. Uses a dictionary to store key, value pairs of elements and indices respectively.
+2. Iteratively check the difference between the target and the current element if it’s existing in the dictionary.
 
+```python
+def twoSum(nums: List[int], target: int) -> List[int]:
+	prevMap = {}
 
+        for i, n in enumerate(nums):
+            diff = target - n 
+            if diff in prevMap:
+                return [prevMap[diff], i]
+            prevMap[n] = i
+```
+### Valid Anagram
+**Tags:** `String`, `Hash Table`, `Sorting` \
+**Link:**
+[Valid Anagram Problem](https://leetcode.com/problems/valid-anagram/description/) \
+\
+**Description:** \
+Given two strings `s` and `t`, return `true` if `t` is an anagram of `s`, and `false` otherwise.
+
+An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.
+
+**Example:**
+```
+Input: s = "anagram", t = "nagaram"
+Output: true
+
+Input: s = "rat", t = "car"
+Output: false
+```
+**Personal Intuition**
+1. Sort the two words and compare them.
+
+```python
+def isAnagram(self, s: str, t: str) -> bool:
+
+        s = list(s)
+        t = list(t)
+        s.sort()
+        t.sort()
+        return s == t
+```
+**Alternative Solution**
+1. If the length of the two strings are dissimilar, then it's guaranteed that they're not an anagram of each other.
+2. Use a hashmap for the two words - to store the letters and its number of occurrence.
+3. Use `for-loop` to check the count of each letter for both words.
+
+```python
+def isAnagram(s,t):
+    if len(s) != len(t):
+        return False
+   
+    countS, countT = {},{}
+
+    # create hashmap for each letter as key, and their count as value
     for i in range(len(s)):
-        if i != 0 and s[i-1] == s[i]:
-            counter += 1
-            holder.append((ord(s[i]) - 96 ) * counter)
+        countS[s[i]] = 1 + countS.get(s[i], 0)
+        countS[t[i]] = 1 + countS.get(t[i], 0)
+   
+    # compare the count of letter of two hashmaps
+    for c in countS:
+        if countS[c] != countT.get(c,0):
+            return False
+    return True
+```
+**Alternative Solution**
+1. Use `Counter` object from the `collections` library. This will automatically create a hashmap of the string.
+2. Compare the two `Counter` objects if similar.
+
+```python
+from collections import Counter
+def isAnagram(s,t):
+    return Counter(s) == Counter(t)
+```
+# Medium
+### Group Anagrams
+**Tags:** `Array`, `String`, `Hash Table`, `Sorting` \
+**Link:**
+[Group Anagrams Problem](https://leetcode.com/problems/group-anagrams/description/) \
+\
+**Description:** \
+Given an array of strings `strs`, group the anagrams together. You can return the answer in any order.
+
+An anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.
+pically using all the original letters exactly once.
+
+**Example:**
+```
+Input: strs = ["eat","tea","tan","ate","nat","bat"]
+Output: [["bat"],["nat","tan"],["ate","eat","tea"]]
+
+Input: strs = [""]
+Output: [[""]]
+
+Input: strs = ["a"]
+Output: [["a"]]
+```
+**Personal Intuition**
+1. Sort each word by character, then group the similar words into a list.
+2. The list index is used to determine in what group the word should belong.
+```python
+def groupAnagrams(strs):
+
+    if len(strs) == 0:
+        return [[""]]
+
+
+    if len(strs) == 1:
+        return [strs]
+   
+    holder = []
+    anagram_holder = []
+   
+    for item in strs:
+        if sorted(item) in anagram_holder:
+            ind = anagram_holder.index(sorted(item))
+            holder[ind].append(item)
         else:
-            counter = 1
-            holder.append(ord(s[i]) - 96)
+            anagram_holder.append(sorted(item))
+            holder.append([item])
+   
+    return holder
+```
+**Alternative Solution**
+1. Uses a dictionary to store key-value pairs of the sorted tuple form and the string respectively.
 
+```python
+def groupAnagrams(strs):
 
-    return ['Yes' if i in holder else 'No' for i in queries]
+    hash_table = {}
+    for i in range(len(strs)):
+        s = list(strs[i])
+        s.sort()
+        # list is not hashable, so cast it to tuple which is hashable
+        if tuple(s) in hash_table.keys():
+            hash_table[tuple(s)].append(strs[i])
+        else:
+            hash_table[tuple(s)] = [strs[i]]
+    return hash_table.values()
+```
+**Alternative Solution**
+1. Utilizes `defaultdict()` to store key-value pairs of characters in tuple form.
+2. Uses `ord()` to count the occurrence of each character in the string, making it the key in the defaultdict object.
+
+```python
+import collections
+    def groupAnagrams(strs):
+        ans = collections.defaultdict(list)
+
+        for s in strs:
+            count = [0] * 26
+            for c in s:
+                count[ord(c) - ord("a")] += 1
+            ans[tuple(count)].append(s)
+        return ans.values()
+```
+### Valid Sudoku
+**Tags:** `Array`, `Hash Table`, `Matrix` \
+**Link:**
+[Valid Sudoku Problem](https://leetcode.com/problems/valid-sudoku/description/) \
+\
+**Description:** \
+Determine if a 9 x 9 Sudoku board is valid. Only the filled cells need to be validated according to the following rules:
+
+1. Each row must contain the digits 1-9 without repetition.
+2. Each column must contain the digits 1-9 without repetition.
+3. Each of the nine 3 x 3 sub-boxes of the grid must contain the digits 1-9 without repetition.
+
+Note:
+
+- A Sudoku board (partially filled) could be valid but is not necessarily solvable.
+- Only the filled cells need to be validated according to the mentioned rules.
+
+**Example:**
+```
+Input: board = 
+[["5","3",".",".","7",".",".",".","."]
+,["6",".",".","1","9","5",".",".","."]
+,[".","9","8",".",".",".",".","6","."]
+,["8",".",".",".","6",".",".",".","3"]
+,["4",".",".","8",".","3",".",".","1"]
+,["7",".",".",".","2",".",".",".","6"]
+,[".","6",".",".",".",".","2","8","."]
+,[".",".",".","4","1","9",".",".","5"]
+,[".",".",".",".","8",".",".","7","9"]]
+Output: true
+
+Input: board = 
+[["8","3",".",".","7",".",".",".","."]
+,["6",".",".","1","9","5",".",".","."]
+,[".","9","8",".",".",".",".","6","."]
+,["8",".",".",".","6",".",".",".","3"]
+,["4",".",".","8",".","3",".",".","1"]
+,["7",".",".",".","2",".",".",".","6"]
+,[".","6",".",".",".",".","2","8","."]
+,[".",".",".","4","1","9",".",".","5"]
+,[".",".",".",".","8",".",".","7","9"]]
+Output: false
+Explanation: Same as Example 1, except with the 5 in the top left corner being modified to 8. Since there are two 8's in the top left 3x3 sub-box, it is invalid.
+```
+**Personal Intuition**
+1. Brute-force approach on checking each square, then the columns, then the rows. If either of the three criteria fails, then it will return False.
+```python
+def validSubBoxes(board):
+   
+    first_sub = [board[i][j] for i in range(3) for j in range(3) if board[i][j] != '.']
+    second_sub = [board[i][j] for i in range(3) for j in range(3,6) if board[i][j] != '.']
+    third_sub = [board[i][j] for i in range(3) for j in range(6,9) if board[i][j] != '.']
+    fourth_sub = [board[i][j] for i in range(3,6) for j in range(3) if board[i][j] != '.']
+    fifth_sub = [board[i][j] for i in range(3,6) for j in range(3,6) if board[i][j] != '.']
+    sixth_sub = [board[i][j] for i in range(3,6) for j in range(6,9) if board[i][j] != '.']
+    seventh_sub = [board[i][j] for i in range(6,9) for j in range(3) if board[i][j] != '.']
+    eighth_sub = [board[i][j] for i in range(6,9) for j in range(3,6) if board[i][j] != '.']
+    ninth_sub = [board[i][j] for i in range(6,9) for j in range(6,9) if board[i][j] != '.']
+
+    return len(first_sub) == len(set(first_sub)) and len(second_sub) == len(set(second_sub)) and \
+        len(third_sub) == len(set(third_sub)) and len(fourth_sub) == len(set(fourth_sub)) and \
+        len(fifth_sub) == len(set(fifth_sub)) and len(sixth_sub) == len(set(sixth_sub)) and \
+        len(seventh_sub) == len(set(seventh_sub)) and len(eighth_sub) == len(set(eighth_sub)) and \
+        len(ninth_sub) == len(set(ninth_sub))
+
+def validCol(board):
+
+    for i in range(9):
+        holder = []
+        for j in range(9):
+            if board[j][i] != '.':
+                holder.append(board[j][i])
+           
+        if len(holder) != len(set(holder)):
+            return False
+
+    return True
+
+def validRow(board):
+
+    for i in range(9):
+        holder = []
+        for j in range(9):
+            if board[i][j] != '.':
+                holder.append(board[i][j])
+       
+        if len(holder) != len(set(holder)):
+            return False
+
+    return True
+
+def isValidSudoku(board):
+
+    if not validSubBoxes(board):
+        print('sub_box')
+        return False
+   
+    if not validCol(board):
+        print('col')
+        return False
+   
+    if not validRow(board):
+        print('row')
+        return False
+   
+    return True
+```
+**Alternative Solution**
+1. Using defaultdict with set as default_factory to store values of columns, rows, and squares.
+2. The squares are regarded as a larger 3x3 matrix.
+
+<img width="191" height="199" alt="image" src="https://github.com/user-attachments/assets/b02adef5-c6cd-4183-b542-4367923d8711" />
+
+3. The set helps detect duplicate values.
+```python
+def isValidSudoku(self, board: List[List[str]]) -> bool:
+        cols = collections.defaultdict(set)
+        rows = collections.defaultdict(set)
+        squares = collections.defaultdict(set)  # key = (r /3, c /3)
+
+        for r in range(9):
+            for c in range(9):
+                if board[r][c] == ".":
+                    continue
+                if (
+                    board[r][c] in rows[r]
+                    or board[r][c] in cols[c]
+                    or board[r][c] in squares[(r // 3, c // 3)]
+                ):
+                    return False
+                cols[c].add(board[r][c])
+                rows[r].add(board[r][c])
+                squares[(r // 3, c // 3)].add(board[r][c])
+
+        return True
 ```
