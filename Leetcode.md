@@ -33,11 +33,11 @@ Output: true
 
 ```python
 def containsDuplicate(nums) -> bool:
-        nums.sort()
-        for i in range(len(nums)):
-            if i > 0 and nums[i] == nums[i-1]:
-                return True
-        return False
+    nums.sort()
+    for i in range(len(nums)):
+        if i > 0 and nums[i] == nums[i-1]:
+            return True
+    return False
 ```
 **Alternative Solution**
 1. Use a set data structure and iteratively add each element there.
@@ -45,12 +45,12 @@ def containsDuplicate(nums) -> bool:
 
 ```python
 def containsDuplicate(nums) -> bool:
-        hashset = set()
-        for n in nums:
-            if n in hashset:
-                return True
-            hashset.add(n)
-        return False
+    hashset = set()
+    for n in nums:
+        if n in hashset:
+            return True
+        hashset.add(n)
+    return False
 ```
 ### Two Sum
 **Tags:** `Array`, `Hash Table` \
@@ -82,17 +82,17 @@ Output: [1,2]
 
 ```python
 def twoSum(nums: List[int], target: int) -> List[int]:
-        ans = []
-       
-        for i in range(len(nums)-1, -1, -1):
-            if target > 0 and target < nums[i]:
-                 continue
-            diff = target - nums[i]
-            if diff in nums:
-                if i != nums.index(diff):
-                    ans.append(i)
-                    ans.append(nums.index(diff))
-                    return ans
+    ans = []
+    
+    for i in range(len(nums)-1, -1, -1):
+        if target > 0 and target < nums[i]:
+                continue
+        diff = target - nums[i]
+        if diff in nums:
+            if i != nums.index(diff):
+                ans.append(i)
+                ans.append(nums.index(diff))
+                return ans
 ```
 **Alternative Solution**
 1. Uses a dictionary to store key, value pairs of elements and indices respectively.
@@ -100,13 +100,13 @@ def twoSum(nums: List[int], target: int) -> List[int]:
 
 ```python
 def twoSum(nums: List[int], target: int) -> List[int]:
-	prevMap = {}
+    prevMap = {}
 
-        for i, n in enumerate(nums):
-            diff = target - n 
-            if diff in prevMap:
-                return [prevMap[diff], i]
-            prevMap[n] = i
+    for i, n in enumerate(nums):
+        diff = target - n 
+        if diff in prevMap:
+            return [prevMap[diff], i]
+        prevMap[n] = i
 ```
 ### Valid Anagram
 **Tags:** `String`, `Hash Table`, `Sorting` \
@@ -130,13 +130,13 @@ Output: false
 1. Sort the two words and compare them.
 
 ```python
-def isAnagram(self, s: str, t: str) -> bool:
+def isAnagram(s,t) -> bool:
 
-        s = list(s)
-        t = list(t)
-        s.sort()
-        t.sort()
-        return s == t
+    s = list(s)
+    t = list(t)
+    s.sort()
+    t.sort()
+    return s == t
 ```
 **Alternative Solution**
 1. If the length of the two strings are dissimilar, then it's guaranteed that they're not an anagram of each other.
@@ -224,7 +224,6 @@ def groupAnagrams(strs):
 
 ```python
 def groupAnagrams(strs):
-
     hash_table = {}
     for i in range(len(strs)):
         s = list(strs[i])
@@ -242,15 +241,15 @@ def groupAnagrams(strs):
 
 ```python
 import collections
-    def groupAnagrams(strs):
-        ans = collections.defaultdict(list)
+def groupAnagrams(strs):
+    ans = collections.defaultdict(list)
 
-        for s in strs:
-            count = [0] * 26
-            for c in s:
-                count[ord(c) - ord("a")] += 1
-            ans[tuple(count)].append(s)
-        return ans.values()
+    for s in strs:
+        count = [0] * 26
+        for c in s:
+            count[ord(c) - ord("a")] += 1
+        ans[tuple(count)].append(s)
+    return ans.values()
 ```
 ### Valid Sudoku
 **Tags:** `Array`, `Hash Table`, `Matrix` \
@@ -367,26 +366,27 @@ def isValidSudoku(board):
 
 3. The set helps detect duplicate values.
 ```python
+import collections
 def isValidSudoku(self, board: List[List[str]]) -> bool:
-        cols = collections.defaultdict(set)
-        rows = collections.defaultdict(set)
-        squares = collections.defaultdict(set)  # key = (r /3, c /3)
+    cols = collections.defaultdict(set)
+    rows = collections.defaultdict(set)
+    squares = collections.defaultdict(set)  # key = (r /3, c /3)
 
-        for r in range(9):
-            for c in range(9):
-                if board[r][c] == ".":
-                    continue
-                if (
-                    board[r][c] in rows[r]
-                    or board[r][c] in cols[c]
-                    or board[r][c] in squares[(r // 3, c // 3)]
-                ):
-                    return False
-                cols[c].add(board[r][c])
-                rows[r].add(board[r][c])
-                squares[(r // 3, c // 3)].add(board[r][c])
+    for r in range(9):
+        for c in range(9):
+            if board[r][c] == ".":
+                continue
+            if (
+                board[r][c] in rows[r]
+                or board[r][c] in cols[c]
+                or board[r][c] in squares[(r // 3, c // 3)]
+            ):
+                return False
+            cols[c].add(board[r][c])
+            rows[r].add(board[r][c])
+            squares[(r // 3, c // 3)].add(board[r][c])
 
-        return True
+    return True
 ```
 ### Top K Frequent Elements
 **Tags:** `Array`, `Hash Table`, `Divide and Conquer`, `Sorting`, `Heap`, Bucket Sort, Counting, Quickselect \
@@ -409,14 +409,14 @@ Output: [1]
 2. Sort the dictionary in descending order by occurrence count, then return only the keys.
 ```python
 def topKFrequent(nums, k: int):
-        countNums = {}
+    countNums = {}
 
-        for i in range(len(nums)):
-            countNums[nums[i]] = 1 + countNums.get(nums[i], 0)
-       
-        countNums = dict(sorted(countNums.items(), key=lambda item: item[1], reverse=True))
-       
-        return list(countNums.keys())[:k]
+    for i in range(len(nums)):
+        countNums[nums[i]] = 1 + countNums.get(nums[i], 0)
+
+    countNums = dict(sorted(countNums.items(), key=lambda item: item[1], reverse=True))
+
+    return list(countNums.keys())[:k]
 ```
 **Alternative Solution**
 1. Uses a dictionary to store key-value pairs of each unique element and its occurrence count.
@@ -424,20 +424,20 @@ def topKFrequent(nums, k: int):
 3. Iterate through the list of lists until the right number of keys is found.
 ```python
 def topKFrequent(nums, k: int):
-  count = {}
-        freq = [[] for i in range(len(nums) + 1)]
+    count = {}
+    freq = [[] for i in range(len(nums) + 1)]
 
-        for n in nums:
-            count[n] = 1 + count.get(n, 0)
-        for n, c in count.items():
-            freq[c].append(n)
+    for n in nums:
+        count[n] = 1 + count.get(n, 0)
+    for n, c in count.items():
+        freq[c].append(n)
 
-        res = []
-        for i in range(len(freq) - 1, 0, -1):
-            for n in freq[i]:
-                res.append(n)
-                if len(res) == k:
-                    return res
+    res = []
+    for i in range(len(freq) - 1, 0, -1):
+        for n in freq[i]:
+            res.append(n)
+            if len(res) == k:
+                return res
 ```
 ### Product of Array Except Self
 **Tags:** `Array`, `Prefix Sum` \
@@ -522,14 +522,14 @@ def longestConsecutive(nums):
 2. Records the longest number streak within the loop.
 ```python
 def longestConsecutive(nums: List[int]) -> int:
-        numSet = set(nums)
-        longest = 0
+    numSet = set(nums)
+    longest = 0
 
-        for n in nums:
-            if (n - 1) not in numSet:
-                length = 1
-                while (n + length) in numSet:
-                    length += 1
-                longest = max(length, longest)
-        return longest
+    for n in nums:
+        if (n - 1) not in numSet:
+            length = 1
+            while (n + length) in numSet:
+                length += 1
+            longest = max(length, longest)
+    return longest
 ```
