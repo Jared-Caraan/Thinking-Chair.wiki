@@ -208,43 +208,80 @@ def plusOne(digits):
     num_plus_one = str(int(''.join(str(i) for i in digits)) + 1)
     return [int(i) for i in num_plus_one]
 ```
-### Plus One
-**Tags:** `Array`, `Math` \
+### Valid Parentheses
+**Tags:** `String`, `Stack` \
 **Link:**
-[Plus One](https://leetcode.com/problems/plus-one/description/) \
+[Valid Parentheses Problem](https://leetcode.com/problems/valid-parentheses/description/) \
 \
 **Description:** \
-You are given a large integer represented as an integer array `digits`, where each `digits[i]` is the `ith` digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.
+Given a string `s` containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
 
-Increment the large integer by one and return the resulting array of digits.
+An input string is valid if:
+
+1. Open brackets must be closed by the same type of brackets.
+2. Open brackets must be closed in the correct order.
+3. Every close bracket has a corresponding open bracket of the same type.
 
 **Example:**
 ```
-Input: digits = [1,2,3]
-Output: [1,2,4]
-Explanation: The array represents the integer 123.
-Incrementing by one gives 123 + 1 = 124.
-Thus, the result should be [1,2,4].
+Input: s = "()"
+Output: true
 
-Input: digits = [4,3,2,1]
-Output: [4,3,2,2]
-Explanation: The array represents the integer 4321.
-Incrementing by one gives 4321 + 1 = 4322.
-Thus, the result should be [4,3,2,2].
+Input: s = "(]"
+Output: false
 
-Input: digits = [9]
-Output: [1,0]
-Explanation: The array represents the integer 9.
-Incrementing by one gives 9 + 1 = 10.
-Thus, the result should be [1,0]
+Input: s = "()[]{}"
+Output: true
 ```
 **Personal Intuition**
-1. The array of digits will convert into an array of string, then concatenate it into one integer added by one. Finally, convert that integer again into an array.
+1. Uses stack data structure to validate if the parenthesis / brackets form a valid pair.
+2. Uses a list to hold opening brackets/parentheses.
+3. If a closing pair is found, it will search for a corresponding opening pair in the list.
 
 ```python
-def plusOne(digits):
-    num_plus_one = str(int(''.join(str(i) for i in digits)) + 1)
-    return [int(i) for i in num_plus_one]
+def isValid(s: str) -> bool:
+
+    if len(s) <= 1:
+        return False
+   
+    holder =[]
+    dict = {
+        '(':')',
+        '[':']',
+        '{':'}'
+    }
+
+    for i in s:
+        if i in dict:
+            holder.append(i)
+        else:
+            if not holder or dict[holder[-1]] != i:
+                return False
+            else:
+                holder.pop()
+
+    if not holder:
+        return True
+   
+    return False
+```
+**Alternative Solution**
+1. Uses stack data structure to validate if the parenthesis / brackets form a valid pair (similar concept to my personal solution).
+
+```python
+def isValid(self, s: str) -> bool:
+    Map = {")": "(", "]": "[", "}": "{"}
+    stack = []
+
+    for c in s:
+        if c not in Map:
+            stack.append(c)
+            continue
+        if not stack or stack[-1] != Map[c]:
+            return False
+        stack.pop()
+
+    return not stack
 ```
 # Medium
 ### Group Anagrams
@@ -608,4 +645,64 @@ def longestConsecutive(nums: List[int]) -> int:
                 length += 1
             longest = max(length, longest)
     return longest
+```
+### Evaluate Reverse Polish Notation
+**Tags:** `Array`, `Math`, `Stack` \
+**Link:**
+[Evaluate Reverse Polish Notation Problem](https://leetcode.com/problems/evaluate-reverse-polish-notation/description/) \
+\
+**Description:** \
+You are given an array of string `tokens` that represents an arithmetic expression in a Reverse Polish Notation.
+
+Evaluate the expression. Return an integer that represents the value of the expression.
+
+Note that:
+
+1. The valid operators are '+', '-', '*', and '/'.
+2. Each operand may be an integer or another expression.
+3. The division between two integers always truncates toward zero.
+4. There will not be any division by zero.
+5. The input represents a valid arithmetic expression in a reverse polish notation.
+6. The answer and all the intermediate calculations can be represented in a 32-bit integer.
+
+**Example:**
+```
+Input: tokens = ["2","1","+","3","*"]
+Output: 9
+Explanation: ((2 + 1) * 3) = 9
+
+Input: tokens = ["4","13","5","/","+"]
+Output: 6
+Explanation: (4 + (13 / 5)) = 6
+
+Input: tokens = ["10","6","9","3","+","-11","*","/","*","17","+","5","+"]
+Output: 22
+Explanation: ((10 * (6 / ((9 + 3) * -11))) + 17) + 5
+= ((10 * (6 / (12 * -11))) + 17) + 5
+= ((10 * (6 / -132)) + 17) + 5
+= ((10 * 0) + 17) + 5
+= (0 + 17) + 5
+= 17 + 5
+= 22
+```
+**Personal Intuition**
+1. Iterating through tokens to push operands into a stack.
+2. Once an operator is encountered, two operands will be popped from the stack and they will be evaluated upon the operator.
+```python
+def evalRPN(tokens):
+    operand = []
+    operators = '+-*/'
+    ans = int(tokens[0])
+
+    for i in tokens:
+        if i not in operators:
+            operand.append(i)
+            continue
+        if i in operators:
+            op_2 = operand.pop()
+            op_1 = operand.pop()
+            ans = int(eval(str(op_1) + i + str(op_2)))
+            operand.append(ans)
+       
+    return ans
 ```
