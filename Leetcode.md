@@ -170,6 +170,82 @@ from collections import Counter
 def isAnagram(s,t):
     return Counter(s) == Counter(t)
 ```
+### Plus One
+**Tags:** `Array`, `Math` \
+**Link:**
+[Plus One](https://leetcode.com/problems/plus-one/description/) \
+\
+**Description:** \
+You are given a large integer represented as an integer array `digits`, where each `digits[i]` is the `ith` digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.
+
+Increment the large integer by one and return the resulting array of digits.
+
+**Example:**
+```
+Input: digits = [1,2,3]
+Output: [1,2,4]
+Explanation: The array represents the integer 123.
+Incrementing by one gives 123 + 1 = 124.
+Thus, the result should be [1,2,4].
+
+Input: digits = [4,3,2,1]
+Output: [4,3,2,2]
+Explanation: The array represents the integer 4321.
+Incrementing by one gives 4321 + 1 = 4322.
+Thus, the result should be [4,3,2,2].
+
+Input: digits = [9]
+Output: [1,0]
+Explanation: The array represents the integer 9.
+Incrementing by one gives 9 + 1 = 10.
+Thus, the result should be [1,0]
+```
+**Personal Intuition**
+1. The array of digits will convert into an array of string, then concatenate it into one integer added by one. Finally, convert that integer again into an array.
+
+```python
+def plusOne(digits):
+    num_plus_one = str(int(''.join(str(i) for i in digits)) + 1)
+    return [int(i) for i in num_plus_one]
+```
+### Plus One
+**Tags:** `Array`, `Math` \
+**Link:**
+[Plus One](https://leetcode.com/problems/plus-one/description/) \
+\
+**Description:** \
+You are given a large integer represented as an integer array `digits`, where each `digits[i]` is the `ith` digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's.
+
+Increment the large integer by one and return the resulting array of digits.
+
+**Example:**
+```
+Input: digits = [1,2,3]
+Output: [1,2,4]
+Explanation: The array represents the integer 123.
+Incrementing by one gives 123 + 1 = 124.
+Thus, the result should be [1,2,4].
+
+Input: digits = [4,3,2,1]
+Output: [4,3,2,2]
+Explanation: The array represents the integer 4321.
+Incrementing by one gives 4321 + 1 = 4322.
+Thus, the result should be [4,3,2,2].
+
+Input: digits = [9]
+Output: [1,0]
+Explanation: The array represents the integer 9.
+Incrementing by one gives 9 + 1 = 10.
+Thus, the result should be [1,0]
+```
+**Personal Intuition**
+1. The array of digits will convert into an array of string, then concatenate it into one integer added by one. Finally, convert that integer again into an array.
+
+```python
+def plusOne(digits):
+    num_plus_one = str(int(''.join(str(i) for i in digits)) + 1)
+    return [int(i) for i in num_plus_one]
+```
 # Medium
 ### Group Anagrams
 **Tags:** `Array`, `String`, `Hash Table`, `Sorting` \
