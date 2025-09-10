@@ -706,3 +706,119 @@ def evalRPN(tokens):
        
     return ans
 ```
+### Daily Temperatures
+**Tags:** `Array`, `Monotonic Stack`, `Stack` \
+**Link:**
+[Daily Temperatures Problem](https://leetcode.com/problems/daily-temperatures/description/) \
+\
+**Description:** \
+Given an array of integers `temperatures` represents the daily temperatures, return an array `answer` such that `answer[i]` is the number of days you have to wait after the ith day to get a warmer temperature. If there is no future day for which this is possible, keep `answer[i]` == 0 instead.
+
+**Example:**
+```
+Input: temperatures = [73,74,75,71,69,72,76,73]
+Output: [1,1,4,2,1,1,0,0]
+
+Input: temperatures = [30,60,90]
+Output: [1,1,0]
+
+Input: temperatures = [30,40,50,60]
+Output: [1,1,1,0]
+```
+**Personal Intuition**
+1. Using a monotonic stack to detect whether the succeeding element is greater than the previous.
+```python
+def dailyTemperatures(temperatures):
+    stack = []
+    res = [0 for i in range(len(temperatures))]
+    index = {i: [] for i in temperatures}
+
+    for i in range(len(temperatures)-1, -1, -1):
+        if len(stack) != 0:
+            while len(stack) != 0 and temperatures[i] >= stack[-1]:
+                stack.pop()
+            if len(stack) != 0:
+                res[i] = index[stack[-1]][-1] - i
+            stack.append(temperatures[i])
+            index[temperatures[i]].append(i)
+            continue
+        stack.append(temperatures[i])
+        index[temperatures[i]].append(i)
+   
+    return res
+```
+**Alternative Solution**
+1. A more comprehensive approach on using monotonic stack.
+```python
+def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
+    res = [0] * len(temperatures)
+    stack = []  # pair: [temp, index]
+
+    for i, t in enumerate(temperatures):
+        while stack and t > stack[-1][0]:
+            stackT, stackInd = stack.pop()
+            res[stackInd] = i - stackInd
+        stack.append((t, i))
+    return res
+```
+### Car Fleet
+**Tags:** `Array`, `Monotonic Stack`, `Stack`, `Sorting` \
+**Link:**
+[Car Fleet Problem](https://leetcode.com/problems/car-fleet/description/) \
+\
+**Description:** \
+There are `n` cars at given miles away from the starting mile 0, traveling to reach the mile `target`.
+
+You are given two integer array `position` and `speed`, both of length `n`, where `position[i]` is the starting mile of the `ith` car and `speed[i]` is the speed of the `ith` car in miles per hour.
+
+A car cannot pass another car, but it can catch up and then travel next to it at the speed of the slower car.
+
+A `car fleet` is a car or cars driving next to each other. The speed of the car fleet is the `minimum` speed of any car in the fleet.
+
+If a car catches up to a car fleet at the mile `target`, it will still be considered as part of the car fleet.
+
+Return the number of car fleets that will arrive at the destination.
+
+**Example:**
+```
+Input: target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]
+
+Output: 3
+
+Explanation:
+The cars starting at 10 (speed 2) and 8 (speed 4) become a fleet, meeting each other at 12. The fleet forms at `target`.
+The car starting at 0 (speed 1) does not catch up to any other car, so it is a fleet by itself.
+The cars starting at 5 (speed 1) and 3 (speed 3) become a fleet, meeting each other at 6. The fleet moves at speed 1 until it reaches `target`.
+
+Input: target = 10, position = [3], speed = [3]
+
+Output: 1
+
+Explanation:
+There is only one car, hence there is only one fleet.
+
+Input: target = 100, position = [0,2,4], speed = [4,2,1]
+
+Output: 1
+
+Explanation:
+The cars starting at 0 (speed 4) and 2 (speed 2) become a fleet, meeting each other at 4. The car starting at 4 (speed 1) travels to 5.
+Then, the fleet at 4 (speed 2) and the car at position 5 (speed 1) become one fleet, meeting each other at 6. The fleet moves at speed 1 until it reaches `target`.
+```
+**Personal Intuition**
+I haven't come up with a solution to this one personally.
+
+**Alternative Solution**
+1. Creates a list of tuples for position and speed sorted in reverse order.
+2. Uses the distance formula to get the time and determine if there will be an overtake for each element.
+```python
+def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:
+    pair = [(p, s) for p, s in zip(position, speed)]
+    pair.sort(reverse=True)
+    stack = []
+    for p, s in pair:  # Reverse Sorted Order
+        stack.append((target - p) / s)
+        if len(stack) >= 2 and stack[-1] <= stack[-2]:
+            stack.pop()
+    return len(stack)
+```
