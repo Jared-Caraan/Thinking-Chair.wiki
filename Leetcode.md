@@ -283,6 +283,96 @@ def isValid(self, s: str) -> bool:
 
     return not stack
 ```
+### Roman to Integer
+**Tags:** `String`, `Hash Table`, `Math` \
+**Link:**
+[Roman to Integer Problem](https://leetcode.com/problems/roman-to-integer/description/) \
+\
+**Description:** \
+Given a roman numeral, convert it to an integer.
+
+**Example:**
+```
+Input: s = "III"
+Output: 3
+Explanation: III = 3
+
+Input: s = "LVIII"
+Output: 58
+Explanation: L = 50, V= 5, III = 3
+
+Input: s = "MCMXCIV"
+Output: 1994
+Explanation: M = 1000, CM = 900, XC = 90 and IV = 4
+```
+**Personal Intuition**
+1. Iteratively checks each roman numeral and adds the corresponding number to the result
+2. Adjusts the value for IV, IX, XL, XC, CD, CM.
+
+```python
+def romanToInt(s: str) -> int:
+
+    result = 0
+
+    for i in range(len(s)):
+        if s[i] == 'I':
+            result += 1
+        elif s[i] == 'V':
+            if i != 0 and s[i-1] == 'I':
+                        result += 3
+            else:
+                result += 5
+        elif s[i] == 'X':
+            if i != 0 and s[i-1] == 'I':
+                        result += 8
+            else:
+                result += 10
+        elif s[i] == 'L':
+            if i != 0 and s[i-1] == 'X':
+                        result += 30
+            else:
+                result += 50
+        elif s[i] == 'C':
+            if i != 0 and s[i-1] == 'X':
+                        result += 80
+            else:
+                result += 100
+        elif s[i] == 'D':
+            if i != 0 and s[i-1] == 'C':
+                        result += 300
+            else:
+                result += 500
+        elif s[i] == 'M':
+            if i != 0 and s[i-1] == 'C':
+                        result += 800
+            else:
+                result += 1000
+    
+    return result
+```
+**Alternative Solution**
+1. Create a mapping value for each basic roman numeral.
+2. Rewrite IV, IX, XL, XC, CD, CM to more straightforward roman numerals.
+
+```python
+def romanToInt(self, s: str) -> int:
+    translations = {
+        "I": 1,
+        "V": 5,
+        "X": 10,
+        "L": 50,
+        "C": 100,
+        "D": 500,
+        "M": 1000
+    }
+    number = 0
+    s = s.replace("IV", "IIII").replace("IX", "VIIII")
+    s = s.replace("XL", "XXXX").replace("XC", "LXXXX")
+    s = s.replace("CD", "CCCC").replace("CM", "DCCCC")
+    for char in s:
+        number += translations[char]
+    return number
+```
 # Medium
 ### Group Anagrams
 **Tags:** `Array`, `String`, `Hash Table`, `Sorting` \
@@ -805,7 +895,7 @@ Explanation:
 The cars starting at 0 (speed 4) and 2 (speed 2) become a fleet, meeting each other at 4. The car starting at 4 (speed 1) travels to 5.
 Then, the fleet at 4 (speed 2) and the car at position 5 (speed 1) become one fleet, meeting each other at 6. The fleet moves at speed 1 until it reaches `target`.
 ```
-**Personal Intuition**
+**Personal Intuition** \
 I haven't come up with a solution to this one personally.
 
 **Alternative Solution**
