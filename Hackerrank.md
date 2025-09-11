@@ -61,7 +61,8 @@ def superReducedString(s):
 2. Pop the stack if the current character matches the last element in the stack.
 
 ```python
-result = []
+def reduce_string(s: str) -> str:
+    result = []
     for char in s:
         # Check if the list is not empty and the current character
         # matches the last character in the list.
