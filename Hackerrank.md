@@ -56,6 +56,26 @@ def superReducedString(s):
     else:
         return superReducedString(s)
 ```
+**Alternative Solution**
+1. Go through each character in the string and store them in a stack.
+2. Pop the stack if the current character matches the last element in the stack.
+
+```python
+result = []
+    for char in s:
+        # Check if the list is not empty and the current character
+        # matches the last character in the list.
+        if result and result[-1] == char:
+            result.pop()
+        else:
+            result.append(char)
+
+    # Join the list of characters back into a string.
+    final_string = "".join(result)
+
+    # Return "Empty String" if the result is empty, otherwise return the string.
+    return final_string if final_string else "Empty String"
+```
 ### Weighted Uniform Strings
 **Tags:** `Strings`, `Algorithms` \
 **Link:**
