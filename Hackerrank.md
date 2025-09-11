@@ -147,3 +147,54 @@ def weightedUniformStrings(s, queries):
 
     return ['Yes' if i in holder else 'No' for i in queries]
 ```
+**Alternative Solution**
+1. Go through each character in the string and store them in a stack.
+2. Pop the stack if the current character matches the last element in the stack.
+
+```python
+def weighted_uniform_strings(s: str, queries: list[int]) -> list[str]:
+    """
+    Determines if each query can be formed by the weight of a uniform substring.
+
+    A uniform substring is a contiguous block of a single character.
+    The weight of a character is its 1-based alphabetical position (a=1, b=2, etc.).
+    The weight of a uniform substring is the sum of its character weights.
+
+    Args:
+        s: A string of lowercase English letters.
+        queries: A list of integers representing the weights to check.
+
+    Returns:
+        A list of strings, 'Yes' or 'No', for each query.
+    """
+    
+    # Use a set for efficient O(1) average-time lookups.
+    possible_weights = set()
+    current_char = ''
+    current_weight = 0
+
+    # Iterate through the string to find all uniform substrings and their weights.
+    for char in s:
+        # Check if the current character is a continuation of the previous uniform substring.
+        if char == current_char:
+            # If so, add the character's weight to the current running weight.
+            current_weight += (ord(char) - ord('a') + 1)
+        else:
+            # If not, a new uniform substring has started.
+            # Reset the current character and its weight.
+            current_char = char
+            current_weight = (ord(char) - ord('a') + 1)
+        
+        # Add the current running weight to our set of possible weights.
+        possible_weights.add(current_weight)
+
+    # Process each query.
+    results = []
+    for query in queries:
+        if query in possible_weights:
+            results.append('Yes')
+        else:
+            results.append('No')
+
+    return results
+```
