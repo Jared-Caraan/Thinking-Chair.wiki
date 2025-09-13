@@ -148,8 +148,8 @@ def weightedUniformStrings(s, queries):
     return ['Yes' if i in holder else 'No' for i in queries]
 ```
 **Alternative Solution**
-1. Go through each character in the string and store them in a stack.
-2. Pop the stack if the current character matches the last element in the stack.
+1. Go through each character in the string and determine if it's a substring.
+2. Store each possible weight in a set, then cross-check the set with the queries later.
 
 ```python
 def weighted_uniform_strings(s: str, queries: list[int]) -> list[str]:
