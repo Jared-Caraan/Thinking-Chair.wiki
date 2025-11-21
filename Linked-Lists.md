@@ -24,7 +24,7 @@ Another representation of a Linked List:
    1. Iterating through the linked list to find the node.
 
 # Constructors
-```
+```python
 class Node:
     def __init__(self, value):
         self.value = value
