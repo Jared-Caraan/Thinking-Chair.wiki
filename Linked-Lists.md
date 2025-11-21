@@ -7,7 +7,7 @@ Another representation of a Linked List:
 
 <img width="765" height="444" alt="image" src="https://github.com/user-attachments/assets/8865b59f-0ec6-4f06-8f86-36b62cf357ab" />
 
-## Big-O
+# Big-O
 1. Append a new node at the end - O(1)
    1. It doesn’t matter how many nodes we have on the list. The number of operations to add in the end is exactly the same.
 2. Remove a tail - O(n)
@@ -22,3 +22,22 @@ Another representation of a Linked List:
    1. Iterating through the linked list to find the node to be removed. Then update the pointers accordingly.
 7. Finding a node - O(n)
    1. Iterating through the linked list to find the node.
+
+# Constructors
+```
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+```
+```
+class LinkedList:
+    def __init__(self, value):
+        new_node = Node(value)
+        self.head = new_node
+        self.tail = new_node
+        self.length = 1
+
+
+my_linked_list = LinkedList(11)
+```
