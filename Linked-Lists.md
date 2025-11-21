@@ -41,3 +41,17 @@ class LinkedList:
 
 my_linked_list = LinkedList(11)
 ```
+
+# LL Functions
+## Print
+```
+def print_list(self):
+        temp = self.head
+        while temp is not None:
+            print(temp.value)
+            temp = temp.next
+
+
+my_linked_list.print_list()
+```
+## Append
