@@ -46,10 +46,10 @@ my_linked_list = LinkedList(11)
 ## Print
 ```python
 def print_list(self):
-        temp = self.head
-        while temp is not None:
-            print(temp.value)
-            temp = temp.next
+    temp = self.head
+    while temp is not None:
+        print(temp.value)
+        temp = temp.next
 
 
 my_linked_list.print_list()
@@ -57,15 +57,15 @@ my_linked_list.print_list()
 ## Append
 ```python
 def append(self, value):
-        new_node = Node(value)
-        if self.length == 0:
-            self.head = new_node
-            self.tail = new_node
-        else:
-            self.tail.next = new_node
-            self.tail = new_node
-        self.length += 1
-        return True
+    new_node = Node(value)
+    if self.length == 0:
+        self.head = new_node
+        self.tail = new_node
+    else:
+        self.tail.next = new_node
+        self.tail = new_node
+    self.length += 1
+    return True
 
 
 my_linked_list.append(3)
@@ -75,24 +75,24 @@ my_linked_list.append(7)
 ## Pop
 ```python
 def pop(self):
-        if self.length == 0: # edge case where it’s empty
-            return None
+    if self.length == 0: # edge case where it’s empty
+        return None
 
-	  pre = self.head 
-        temp = self.head
+    pre = self.head 
+    temp = self.head
 
-        while (temp.next):
-            pre = temp
-            temp = temp.next
-        self.tail = pre
-        self.tail.next = None
-        self.length -= 1
-  
-        if self.length == 0: # edge case where you only have one item
-            self.head = None
-            self.tail = None
-     
-        return temp.value
+    while (temp.next):
+        pre = temp
+        temp = temp.next
+    self.tail = pre
+    self.tail.next = None
+    self.length -= 1
+
+    if self.length == 0: # edge case where you only have one item
+        self.head = None
+        self.tail = None
+    
+    return temp.value
 
 my_linked_list = LinkedList(1)
 my_linked_list.append(2)
