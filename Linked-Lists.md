@@ -124,3 +124,19 @@ my_linked_list = LinkedList(1)
 my_linked_list.append(2)
 my_linked_list.prepend(0)
 ```
+## Pop First
+```python
+def pop_first(self):
+    if self.length == 0: # edge case where it’s empty
+        return None
+    
+    temp = self.head
+    self.head = self.head.next
+    temp.next = None
+    self.length -= 1
+
+    if self.length == 0:
+        self.tail == None
+
+    return temp.value
+```
