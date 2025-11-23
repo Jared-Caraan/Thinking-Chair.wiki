@@ -151,3 +151,33 @@ def get(self, index):
         temp = temp.next
     return temp.value
 ```
+## Set
+```python
+def set(self, index, value):
+    if index < 0 or index > self.length:
+        return None
+    temp = self.head
+
+    for _ in range(index):
+        temp = temp.next
+    return temp.value
+```
+## Insert
+```python
+def insert(self, index, value):
+    if index < 0 or index > self.length:
+        return False
+    
+    if index == 0:
+        return self.prepend(value)
+    
+    if self.length == index:
+        self.append(value)
+
+    new_node = Node(value)
+    temp = self.get(index-1)
+    new_node.next = temp.next
+    temp.next = new_node
+    self.length += 1
+    return True
+```
