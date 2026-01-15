@@ -7,6 +7,3 @@ I also added a section that talks about different Data Structures. In that chapt
 1. [[Codewars]]
 2. [[Hackerrank]]
 3. [[Leetcode]]
-
-# Data Structures Overview
-1. [[Linked Lists]]
