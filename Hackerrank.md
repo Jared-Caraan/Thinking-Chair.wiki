@@ -77,6 +77,8 @@ def reduce_string(s: str) -> str:
     # Return "Empty String" if the result is empty, otherwise return the string.
     return final_string if final_string else "Empty String"
 ```
+<hr>
+
 ### Weighted Uniform Strings
 **Tags:** `Strings`, `Algorithms` \
 **Link:**
