@@ -1,5 +1,5 @@
 # Introduction
-In this page, I will enumerate the exercises that I solved in Leetcode. Most problems here are written in Python because it's my primary language, but it may include other languages such as SQL.
+In this page, I will enumerate the exercises that I solved in Leetcode. Most problems here are written in Python, but it may include other languages such as SQL.
 
 The coding problems will be categorized into three difficulties - Easy, Medium, and Hard. I might also include alternative solutions to provide a better or clever approach.
 
@@ -52,6 +52,8 @@ def containsDuplicate(nums) -> bool:
         hashset.add(n)
     return False
 ```
+<hr>
+
 ### Two Sum
 **Tags:** `Array`, `Hash Table` \
 **Link:**
@@ -108,6 +110,8 @@ def twoSum(nums: List[int], target: int) -> List[int]:
             return [prevMap[diff], i]
         prevMap[n] = i
 ```
+<hr>
+
 ### Valid Anagram
 **Tags:** `String`, `Hash Table`, `Sorting` \
 **Link:**
@@ -170,6 +174,8 @@ from collections import Counter
 def isAnagram(s,t):
     return Counter(s) == Counter(t)
 ```
+<hr>
+
 ### Plus One
 **Tags:** `Array`, `Math` \
 **Link:**
@@ -208,6 +214,8 @@ def plusOne(digits):
     num_plus_one = str(int(''.join(str(i) for i in digits)) + 1)
     return [int(i) for i in num_plus_one]
 ```
+<hr>
+
 ### Valid Parentheses
 **Tags:** `String`, `Stack` \
 **Link:**
@@ -283,6 +291,8 @@ def isValid(self, s: str) -> bool:
 
     return not stack
 ```
+<hr>
+
 ### Roman to Integer
 **Tags:** `String`, `Hash Table`, `Math` \
 **Link:**
@@ -454,6 +464,8 @@ def groupAnagrams(strs):
         ans[tuple(count)].append(s)
     return ans.values()
 ```
+<hr>
+
 ### Valid Sudoku
 **Tags:** `Array`, `Hash Table`, `Matrix` \
 **Link:**
@@ -591,6 +603,8 @@ def isValidSudoku(self, board: List[List[str]]) -> bool:
 
     return True
 ```
+<hr>
+
 ### Top K Frequent Elements
 **Tags:** `Array`, `Hash Table`, `Divide and Conquer`, `Sorting`, `Heap`, Bucket Sort, Counting, Quickselect \
 **Link:**
@@ -642,6 +656,8 @@ def topKFrequent(nums, k: int):
             if len(res) == k:
                 return res
 ```
+<hr>
+
 ### Product of Array Except Self
 **Tags:** `Array`, `Prefix Sum` \
 **Link:**
@@ -682,6 +698,8 @@ def productExceptSelf(nums):
 
     return product_of_array_excluding_self
 ```
+<hr>
+
 ### Longest Consecutive Sequence
 **Tags:** `Array`, `Hash Table`, `Union Find` \
 **Link:**
@@ -736,6 +754,8 @@ def longestConsecutive(nums: List[int]) -> int:
             longest = max(length, longest)
     return longest
 ```
+<hr>
+
 ### Evaluate Reverse Polish Notation
 **Tags:** `Array`, `Math`, `Stack` \
 **Link:**
@@ -796,6 +816,8 @@ def evalRPN(tokens):
        
     return ans
 ```
+<hr>
+
 ### Daily Temperatures
 **Tags:** `Array`, `Monotonic Stack`, `Stack` \
 **Link:**
@@ -851,6 +873,8 @@ def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
         stack.append((t, i))
     return res
 ```
+<hr>
+
 ### Car Fleet
 **Tags:** `Array`, `Monotonic Stack`, `Stack`, `Sorting` \
 **Link:**
