@@ -64,6 +64,8 @@ def match_table(teams):
        
     return matches
 ```
+<hr>
+
 ### Snail
 **Tags:** `Arrays`, `Algorithms` \
 **Link:**
@@ -153,6 +155,8 @@ def solution(snail_map):
        
     return visited
 ```
+<hr>
+
 ### Sum of Intervals
 **Tags:** `Performance`, `Algorithms` \
 **Link:**
@@ -271,6 +275,8 @@ def duplicateCount(string):
 def duplicate_count(s):
   return len([c for c in set(s.lower()) if s.lower().count(c)>1])
 ```
+<hr>
+
 ### Uniq (UNIX style)
 **Tags:** `Arrays`, `Filtering`, `Algorithms` \
 **Link:**
@@ -314,6 +320,8 @@ from itertools import groupby
 def uniq(seq):
     return [k for k,_ in groupby(seq)]
 ```
+<hr>
+
 ### Zozonacci
 **Tags:** `Fundamentals`, `Algorithms` \
 **Link:**
@@ -393,6 +401,8 @@ def zozo(pattern, length):
            
     return holder
 ```
+<hr>
+
 ### Digital Root
 **Tags:** `Mathematics`, `Algorithms` \
 **Link:**
